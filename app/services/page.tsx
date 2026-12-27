@@ -1,40 +1,44 @@
- 'use client'
+'use client'
 import Image from 'next/image'
-import {useState} from 'react'
+import Link from 'next/link'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
-import {Palette,Monitor,PenTool,Camera,Printer,Globe,Share2,Video,Star,ArrowRight,Send,CheckCircle2,Building2,Phone,Mail,X,ChevronLeft,ChevronRight} from 'lucide-react'
+import {House,CarFront,BriefcaseBusiness,Users,Monitor,Building2,UserRoundPlus,ClipboardList,MessageCircle,CheckCircle,ArrowRight,ShieldCheck,Zap,Headphones,Home} from 'lucide-react'
 
 const services=[
- {title:'Création d’affiches publicitaires',desc:'Des affiches attractives pour vos campagnes et événements.',icon:Monitor,tag:'Design graphique',image:'/images/service-affiche.webp'},
- {title:'Création de logos',desc:'Une identité visuelle distinctive et mémorable.',icon:PenTool,tag:'Identité visuelle',image:'/images/service-logo.webp'},
- {title:'Supports de communication',desc:'Cartes, flyers, brochures et supports imprimés.',icon:Palette,tag:'Impression & édition',image:'/images/service-supports.webp'},
- {title:'Création de pages professionnelles',desc:'Des pages web et vitrines adaptées à votre activité.',icon:Globe,tag:'Présence digitale',image:'/images/service-web.webp'},
- {title:'Gestion de pages professionnelles',desc:'Animation de vos réseaux sociaux et contenus réguliers.',icon:Share2,tag:'Réseaux sociaux',image:'/images/service-social.webp'},
- {title:'Production audiovisuelle et digitale',desc:'Photos, vidéos, interviews et contenus promotionnels.',icon:Camera,tag:'Audiovisuel',image:'/images/service-audiovisuel.webp'},
- {title:'Impression tous supports',desc:'Des impressions soignées pour valoriser votre marque.',icon:Printer,tag:'Impression',image:'/images/service-impression.webp'},
- {title:'Autres prestations graphiques',desc:'Des créations sur mesure selon vos besoins.',icon:Video,tag:'Création sur mesure',image:'/images/service-graphisme.webp'},
+ {title:'Immobilier',desc:'Achetez, vendez ou louez maisons, appartements, terrains et locaux.',image:'/images/real-estate-villa.png',icon:House,href:'/immobilier'},
+ {title:'Automobile',desc:'Trouvez ou vendez des véhicules neufs et d’occasion.',image:'/images/auto-rav4.webp',icon:CarFront,href:'/automobile'},
+ {title:'Emploi',desc:'Publiez vos offres, trouvez des talents et développez votre équipe.',image:'/images/about-activity-jobs.jpg',icon:BriefcaseBusiness,href:'/offres-emploi'},
+ {title:'Placement Personnel',desc:'Trouvez du personnel qualifié (ménage, nounou, chauffeur, etc.).',image:'/images/placement-team.png',icon:Users,href:'/placement-personnel'},
+ {title:'Bureautique',desc:'Impression, traitement de documents, secrétariat et assistance administrative.',image:'/images/bureautique-hero.png',icon:Monitor,href:'/bureautique'},
+ {title:'Entreprises',desc:'Services, partenariats, visibilité et solutions dédiées aux entreprises.',image:'/images/real-estate-office.png',icon:Building2,href:'/contact'},
 ]
-const portfolio=[
- {title:'Identité visuelle',type:'Logo & branding',tone:'brand',image:'/images/service-logo.webp'},
- {title:'Cartes professionnelles',type:'Supports imprimés',tone:'cards',image:'/images/service-supports.webp'},
- {title:'Flyers & brochures',type:'Communication',tone:'flyers',image:'/images/service-affiche.webp'},
- {title:'Communication extérieure',type:'Signalétique',tone:'outdoor',image:'/images/service-web.webp'},
- {title:'Textiles personnalisés',type:'Objets promotionnels',tone:'textile',image:'/images/service-social.webp'},
- {title:'Contenus digitaux',type:'Production & web',tone:'digital',image:'/images/service-audiovisuel.webp'},
+const steps=[
+ {title:'1. Créez votre compte',desc:'Inscrivez-vous gratuitement en quelques clics.',icon:UserRoundPlus},
+ {title:'2. Publiez ou recherchez',desc:'Déposez une annonce ou trouvez l’offre qui vous intéresse.',icon:ClipboardList},
+ {title:'3. Entrez en contact',desc:'Échangez en toute sécurité avec les bons interlocuteurs.',icon:MessageCircle},
+ {title:'4. Concluez sereinement',desc:'Finalisez votre transaction ou votre collaboration.',icon:CheckCircle},
 ]
 export default function ServicesPage(){
- const [selected,setSelected]=useState(''),[name,setName]=useState(''),[phone,setPhone]=useState(''),[email,setEmail]=useState(''),[message,setMessage]=useState(''),[sent,setSent]=useState(false),[active,setActive]=useState(0)
- const chosen=services.find(s=>s.title===selected)
- const submit=(e:React.FormEvent)=>{e.preventDefault();setSent(true)}
- const move=(n:number)=>setActive((active+n+portfolio.length)%portfolio.length)
- return <main className="page-wrap services-page"><SiteHeader/>
-  <section className="services-hero"><div className="services-hero-bg"><Image src="/images/services-hero.png" alt="Espace de création graphique et audiovisuelle" fill priority sizes="100vw"/></div><div className="services-hero-copy"><span className="services-kicker">Services professionnels</span><h1>Donnez une image forte<br/>à votre entreprise !</h1><p>Création · Communication · Visibilité</p><a href="#devis"><ArrowRight/> Demander un devis <ArrowRight/></a></div><div className="services-hero-slogan"><b>Des solutions créatives<br/>pour booster<br/>votre communication !</b></div></section>
-  <div className="services-layout"><section className="services-main"><div className="services-section-title"><h2><Star/> Nos Prestations</h2><a href="#devis" aria-label="Demander un devis"><ArrowRight/></a></div><div className="services-grid">{services.map((s,i)=>{const Icon=s.icon;return <article className="service-tile" key={s.title}><div className="service-tile-icon"><Image src={s.image} alt={s.title} fill sizes="110px"/></div><div className="service-tile-copy"><span>{s.tag}</span><h3>{s.title}</h3><p>{s.desc}</p><button onClick={()=>{setSelected(s.title);document.getElementById('devis')?.scrollIntoView({behavior:'smooth'})}}>En savoir plus <ArrowRight/></button></div></article>})}</div>
-   <div className="services-section-title portfolio-title"><h2><Building2/> Notre Portfolio</h2><a href="#portfolio">Voir plus de réalisations <ArrowRight/></a></div><section className="portfolio-strip" id="portfolio"><button className="portfolio-arrow" onClick={()=>move(-1)} aria-label="Précédent"><ChevronLeft/></button>{portfolio.map((p,i)=><article className={`portfolio-card portfolio-${p.tone} ${active===i?'portfolio-active':''}`} key={p.title} onClick={()=>setActive(i)}><div className="portfolio-art"><Image src={p.image} alt={p.title} fill sizes="(max-width:700px) 45vw, 180px"/></div><strong>{p.title}</strong></article>)}<button className="portfolio-arrow next" onClick={()=>move(1)} aria-label="Suivant"><ChevronRight/></button></section>
+ return <main className="bks-site bks-services-page"><SiteHeader/>
+  <section className="sv-hero">
+   <Image src="/images/bks-home-hero.png" alt="BKS Entreprise, votre plateforme multiservices" fill priority sizes="100vw"/>
+   <div className="sv-hero-overlay"/>
+   <div className="sv-hero-copy"><span>BKS ENTREPRISE</span><h1>Nos <em>Services</em></h1><p>Un ensemble de solutions pratiques pour répondre<br/>à vos besoins de recrutement, de logement,<br/>de mobilité, de services et bien plus encore.</p></div>
+   <div className="sv-hero-swoosh"/>
   </section>
-  <aside className="services-aside" id="devis"><div className="quote-panel"><h2><Send/> Demande de devis</h2><p>Décrivez votre projet, nous vous répondons rapidement.</p>{sent?<div className="quote-success"><CheckCircle2/><h3>Votre demande est prête !</h3><p>Cette version de démonstration n’envoie pas encore les demandes. Le formulaire devra être relié à une adresse e-mail ou à un espace de gestion.</p><button onClick={()=>setSent(false)}>Nouvelle demande</button></div>:<form onSubmit={submit}><label><span><Building2/> Nom et prénom *</span><input value={name} onChange={e=>setName(e.target.value)} required placeholder="Votre nom complet"/></label><label><span><Phone/> Téléphone *</span><input value={phone} onChange={e=>setPhone(e.target.value)} required placeholder="+225 07 ..."/></label><label><span><Mail/> E-mail *</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="votre@email.com"/></label><label><span><Palette/> Choisir une prestation</span><select required value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Sélectionner une prestation</option>{services.map(s=><option key={s.title}>{s.title}</option>)}</select></label><textarea value={message} onChange={e=>setMessage(e.target.value)} placeholder="Décrivez votre besoin..." rows={4}/><button type="submit"><Send/> Envoyer ma demande</button></form>}</div><div className="why-panel"><h3><Star/> Pourquoi choisir BKS ENTREPRISE ?</h3>{['Une équipe créative et professionnelle','Des réalisations de qualité','Un accompagnement personnalisé','Des délais respectés'].map(x=><p key={x}><CheckCircle2/>{x}</p>)}</div></aside></div>
-  <section className="services-bottom"><div><Star/><b>Qualité garantie</b></div><div><Building2/><b>Partenaire de confiance</b></div><div><Phone/><b>Assistance à votre écoute</b></div><strong>BKS ENTREPRISE<br/><small>Votre partenaire de réussite !</small></strong></section>
+  <div className="sv-breadcrumb"><Link href="/"><Home size={16}/>Accueil</Link><b>›</b><span>Nos Services</span></div>
+  <section className="sv-content">
+   <div className="sv-section-heading"><h2>Découvrez nos services</h2><i/></div>
+   <div className="sv-service-grid">{services.map(({title,desc,image,icon:Icon,href})=><article className="sv-service-card" key={title}>
+    <div className="sv-service-image"><Image src={image} alt={title} fill sizes="(max-width:700px) 45vw, 190px"/></div>
+    <div className="sv-card-gold-curve"/>
+    <div className="sv-service-copy"><Icon className="sv-card-icon"/><h3>{title}</h3><p>{desc}</p><Link href={href}>Découvrir <ArrowRight size={16}/></Link></div>
+   </article>)}</div>
+   <section className="sv-how"><div className="sv-section-heading"><h2>Comment ça marche ?</h2><i/></div><div className="sv-steps">{steps.map(({title,desc,icon:Icon},i)=><div className="sv-step" key={title}><div className="sv-step-icon"><Icon/></div><h3>{title}</h3><p>{desc}</p>{i!==steps.length-1&&<ArrowRight className="sv-step-arrow"/>}</div>)}</div></section>
+   <section className="sv-cta"><div className="sv-cta-image"><Image src="/images/building.jpg" alt="Façade du siège BKS Entreprise" fill sizes="300px"/></div><div className="sv-cta-copy"><h2>Prêt à profiter de nos services ?</h2><p>Rejoignez dès maintenant la communauté BKS ENTREPRISE<br/>et accédez à toutes nos opportunités.</p></div><Link href="/connexion"><UserRoundPlus/>Créer un compte gratuitement</Link></section>
+   <section className="sv-trust"><div><ShieldCheck/><section><b>Sécurisé</b><span>Vos données sont protégées</span></section></div><div><Zap/><section><b>Rapide</b><span>Publiez en quelques minutes</span></section></div><div><Users/><section><b>Efficace</b><span>Des mises en relation pertinentes</span></section></div><div><Headphones/><section><b>Accompagnement</b><span>Une équipe à votre écoute</span></section></div></section>
+  </section>
   <SiteFooter/>
  </main>
 }

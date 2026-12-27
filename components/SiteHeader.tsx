@@ -2,24 +2,35 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, Users, Building2, CarFront, BriefcaseBusiness, Palette, Printer, Mail, UserRound, ChevronDown, Search, Phone, MapPin, Facebook, Linkedin, Youtube, Menu } from 'lucide-react'
+import { Search, UserRound, UserPlus, ChevronDown, Menu, X } from 'lucide-react'
+import { useState } from 'react'
 
-const nav = [
-  { label: 'Accueil', href: '/', icon: Home },
-  { label: 'À propos', href: '/a-propos', icon: Users },
-  { label: 'Immobilier', href: '/immobilier', icon: Building2, drop: true },
-  { label: 'Automobile', href: '/automobile', icon: CarFront, drop: true },
-  { label: 'Placement de personnel', href: '/placement-personnel', icon: Users, drop: true },
-  { label: "Offres d’emploi", href: '/offres-emploi', icon: BriefcaseBusiness, drop: true },
-  { label: 'Services', href: '/services', icon: Palette, drop: true },
-  { label: 'Bureautique', href: '/bureautique', icon: Printer, drop: true },
-  { label: 'Contact', href: '/contact', icon: Mail },
+const groups = [
+ {label:'Annonces',items:[['Toutes les annonces','/annonces'],['Immobilier','/immobilier'],['Automobile','/automobile'],['Emploi','/offres-emploi'],['Placement de personnel','/placement-personnel']]},
+ {label:'Services',items:[['Tous nos services','/services'],['Bureautique','/bureautique'],['Placement de personnel','/placement-personnel'],['Immobilier','/immobilier'],['Automobile','/automobile']]}
 ]
-export default function SiteHeader() {
- const pathname = usePathname()
- return <>
-  <div className="bks-topline"><div className="bks-top-contact"><span><Phone size={12}/> +225 07 07 55 71 73</span><span><Mail size={12}/> contact@bksentreprise.com</span><span><MapPin size={12}/> Abidjan, Côte d’Ivoire</span></div><div className="bks-top-social"><b>Suivez-nous :</b><Facebook/><Linkedin/><Youtube/><span className="wa">◉</span><span className="bks-lang">🇫🇷 FR</span><span className="bks-lang">🇬🇧 EN</span></div></div>
-  <header className="bks-mainhead"><Link href="/" className="bks-logo"><Image src="/images/logo.jpg" alt="BKS Entreprise" fill priority sizes="310px" className="object-contain"/></Link><div className="bks-motto">Construire · Accompagner · Réussir</div><form className="bks-search" action="/recherche"><input name="q" placeholder="Rechercher un bien, un véhicule, un service..."/><button aria-label="Rechercher"><Search size={20}/></button></form></header>
-  <nav className="bks-nav"><div className="bks-nav-mobile"><Menu size={18}/> Menu</div><div className="bks-navlinks">{nav.map(({label,href,icon:Icon,drop})=><Link key={label} href={href} className={pathname===href || (href==='/'&&pathname==='/')?'selected':''}><Icon size={16}/>{label}{drop&&<ChevronDown size={12}/>}</Link>)}</div><Link href="/connexion" className="bks-login"><UserRound size={17}/> Connexion</Link></nav>
- </>
+export default function SiteHeader(){
+ const pathname=usePathname()
+ const [open,setOpen]=useState(false)
+ const [dropdown,setDropdown]=useState<string|null>(null)
+ const active=(href:string)=>pathname===href || (href!=='/'&&pathname.startsWith(href))
+ return <header className="bks-reference-header">
+  <Link href="/" className="bks-reference-logo" aria-label="BKS Entreprise - Accueil"><Image src="/images/logo.jpg" alt="BKS ENTREPRISE" fill priority sizes="150px"/></Link>
+  <span className="bks-reference-divider"/>
+  <button className="bks-reference-mobile" onClick={()=>setOpen(!open)} aria-label={open?'Fermer le menu':'Ouvrir le menu'}>{open?<X/>:<Menu/>}</button>
+  <nav className={open?'bks-reference-nav open':'bks-reference-nav'}>
+   <Link href="/" onClick={()=>{setOpen(false);setDropdown(null)}} className={pathname==='/'?'active':''}>Accueil</Link>
+   <Link href="/a-propos" onClick={()=>{setOpen(false);setDropdown(null)}} className={active('/a-propos')?'active':''}>À propos</Link>
+   {groups.map(group=><div className="bks-nav-dropdown" key={group.label}>
+    <button type="button" className={group.items.some(([,href])=>active(href))?'active':''} aria-expanded={dropdown===group.label} onClick={()=>setDropdown(dropdown===group.label?null:group.label)}>{group.label}<ChevronDown size={15}/></button>
+    <div className={'bks-nav-dropdown-menu'+(dropdown===group.label?' expanded':'')}>
+     {group.items.map(([label,href])=><Link key={label+href} href={href} onClick={()=>{setOpen(false);setDropdown(null)}}>{label}</Link>)}
+    </div>
+   </div>)}
+   <Link href="/contact" onClick={()=>{setOpen(false);setDropdown(null)}} className={active('/contact')?'active':''}>Contact</Link>
+  </nav>
+  <Link href="/annonces" className="bks-reference-search" aria-label="Rechercher une annonce"><Search/></Link>
+  <Link href="/connexion" className="bks-reference-login"><UserRound size={17}/><span>Connexion</span></Link>
+  <Link href="/connexion" className="bks-reference-register"><UserPlus size={17}/><span>S’inscrire</span></Link>
+ </header>
 }

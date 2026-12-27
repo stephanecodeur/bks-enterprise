@@ -1,65 +1,58 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import SiteHeader from '@/components/SiteHeader'
-import {
-  Home, CarFront, Users, BriefcaseBusiness, Palette, Printer, Headset,
-  Handshake, ShieldCheck, Globe, Menu, UserRound, ChevronDown, ArrowRight,
-  Facebook, Linkedin, Youtube, MessageCircle, TrendingUp, Cloud, Smartphone,
-  LockKeyhole, Building2, Languages, X
-} from 'lucide-react'
+import SiteFooter from '@/components/SiteFooter'
+import { Search, UserRound, UserPlus, ChevronDown, Menu, ShieldCheck, Zap, Users, Headphones, House, CarFront, BriefcaseBusiness, Monitor, Building2, LayoutGrid, Heart, MapPin, ArrowRight, Plus, Facebook, Linkedin, Instagram, Youtube, Phone, Mail, Globe, ChevronLeft, ChevronRight, X } from 'lucide-react'
 
-const activities = [
-  { icon: Home, title: 'Immobilier', sub: 'Location • Vente • Gestion' },
-  { icon: CarFront, title: 'Automobile', sub: 'Vente • Location • Réservation' },
-  { icon: Users, title: 'Placement de personnel', sub: 'Recrutement • Intérim' },
-  { icon: BriefcaseBusiness, title: "Offres d’emploi", sub: 'Trouvez votre emploi' },
-  { icon: Palette, title: 'Services professionnels', sub: 'Graphisme • Communication' },
-  { icon: Printer, title: 'Bureautique', sub: 'Traitement • Impression' },
+const slides = [
+  { tag: 'BKS ENTREPRISE', title: <>Votre plateforme<br/>multi-services<br/><em>de confiance</em></>, text: 'Annonces · Immobilier · Automobile · Emploi · Services bureautiques · Recrutement · Mise en relation', image: '/images/bks-home-hero.png', primary: 'Explorer les annonces', href: '/annonces', secondary: 'Découvrir nos services' },
+  { tag: 'IMMOBILIER', title: <>Trouvez votre futur<br/>chez-vous en toute<br/><em>confiance</em></>, text: 'Maisons, villas, terrains et bureaux : découvrez les opportunités immobilières.', image: '/images/carousel-immobilier.webp', primary: 'Explorer l’immobilier', href: '/annonces/1', secondary: 'Découvrir nos services' },
+  { tag: 'EMPLOI & ENTREPRISES', title: <>Les talents et les entreprises<br/>se rencontrent pour<br/><em>réussir ensemble</em></>, text: 'Recrutement, placement de personnel et services professionnels : créez de nouvelles opportunités.', image: '/images/carousel-equipe.webp', primary: 'Voir les annonces', href: '/annonces', secondary: 'Découvrir nos services' },
 ]
-const pageNames = ['Accueil','À propos','Immobilier','Détails bien','Automobile','Réservation','Placement personnel','Offres d’emploi','Candidature','Services pro','Bureautique','Contact']
-const stats = [{icon:Home,number:'+500',label:'Biens immobiliers'},{icon:CarFront,number:'+300',label:'Véhicules disponibles'},{icon:Users,number:'+1000',label:'Clients satisfaits'},{icon:BriefcaseBusiness,number:'+200',label:"Offres d’emploi"}]
-
-function Sidebar() {
- return <aside className="sidebar hidden xl:flex">
-  <div className="side-title">Nos Activités</div>
-  <div className="side-rule" />
-  {activities.map(({icon:Icon,title,sub})=><a href="#services" className="activity" key={title}><Icon size={30} strokeWidth={2.7}/><span><b>{title}</b><small>{sub}</small></span></a>)}
-  <div className="help-box"><Headset size={34}/><div><b>Besoin d’aide ?</b><span>Contactez-nous</span></div><strong>+225 07 07 55 71 73</strong></div>
- </aside>
+const categories = [
+  { title: 'Immobilier', desc: 'Maisons, terrains, bureaux', href: '/immobilier', Icon: House },
+  { title: 'Automobile', desc: 'Véhicules & occasions', href: '/annonces/2', Icon: CarFront },
+  { title: 'Emploi', desc: 'Offres et candidatures', href: '/annonces/3', Icon: BriefcaseBusiness },
+  { title: 'Placement personnel', desc: 'Recrutement & personnel', href: '/annonces/4', Icon: Users },
+  { title: 'Bureautique', desc: 'Traitement, impression', href: '/bureautique', Icon: Monitor },
+  { title: 'Entreprises', desc: 'Services & partenariats', href: '/services', Icon: Building2 },
+  { title: 'Toutes les catégories', desc: 'Voir toutes les annonces', href: '/annonces', Icon: LayoutGrid },
+]
+const listings = [
+  { label: 'À louer', title: 'Villa moderne 4 pièces – Cocody', location: 'Cocody, Abidjan', price: '650 000 FCFA / mois', img: '/images/real-estate-villa.png', href: '/immobilier' },
+  { label: 'À vendre', title: 'Toyota Prado TX – 2023', location: 'Abidjan, Zone 4', price: '27 500 000 FCFA', img: '/images/auto-rav4.webp', href: '/automobile' },
+  { label: 'Emploi', title: 'Responsable Commercial (H/F)', location: 'Abidjan', price: 'À négocier', img: '/images/about-activity-jobs.jpg', href: '/offres-emploi' },
+  { label: 'Placement', title: 'Employée de maison expérimentée', location: 'Abidjan', price: '120 000 FCFA / mois', img: '/images/placement-team.png', href: '/placement-personnel' },
+]
+function HomeHeader() {
+ const [open,setOpen]=useState(false)
+ return <header className="hm-header"><Link href="/" className="hm-logo-mark"><span className="hm-logo-swoosh"/><strong>BKS</strong><small>ENTREPRISE</small></Link><span className="hm-header-separator"/><button className="hm-mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Ouvrir le menu">{open?<X/>:<Menu/>}</button><nav className={open?'hm-nav open':'hm-nav'}><Link className="active" href="/">Accueil</Link><Link href="/a-propos">À propos</Link><Link href="/services">Annonces <ChevronDown size={14}/></Link><Link href="/services">Services <ChevronDown size={14}/></Link><Link href="/bureautique">Bureautique <ChevronDown size={14}/></Link><Link href="/contact">Contact</Link></nav><button className="hm-search" aria-label="Rechercher"><Search size={20}/></button><Link href="/connexion" className="hm-login"><UserRound size={16}/> Connexion</Link><Link href="/connexion" className="hm-register"><UserPlus size={16}/> S’inscrire</Link></header>
 }
 function Hero() {
- return <section className="hero">
-  <div className="hero-building"><Image src="/images/building.jpg" alt="Immeuble moderne" fill className="object-cover" sizes="180px"/></div>
-  <div className="hero-copy"><h1>BKS ENTREPRISE</h1><h2>Votre partenaire de confiance<br/>pour tous vos projets</h2><div className="hero-ribbon">Immobilier · Automobile · Emploi · Services</div><div className="hero-actions"><a href="#services" className="btn-blue">Découvrir nos services</a><a href="#contact" className="btn-gold">Nous contacter</a></div></div>
-  <div className="hero-family"><Image src="/images/family-hero.jpg" alt="Famille souriante" fill className="object-cover object-center" sizes="360px"/></div>
+ const [active,setActive]=useState(0)
+ const safeSlides = slides.filter((slide): slide is NonNullable<typeof slide> => Boolean(slide && slide.tag && slide.image))
+ const currentIndex = safeSlides.length ? active % safeSlides.length : 0
+ const s = safeSlides[currentIndex] ?? safeSlides[0]
+ useEffect(()=>{
+   if (safeSlides.length < 2) return
+   const timer=window.setInterval(()=>setActive(v=>(v+1)%safeSlides.length),7000)
+   return ()=>window.clearInterval(timer)
+ },[safeSlides.length])
+ if (!s) return <section className="hm-hero" aria-label="Présentation BKS ENTREPRISE" />
+ return <section className="hm-hero">
+   <div className="hm-hero-photo">{safeSlides.map((slide,i)=><div key={`${slide.tag}-${i}`} className={i===currentIndex?'visible':''}><Image src={slide.image} alt="" fill priority={i===0} sizes="100vw"/></div>)}</div>
+   <div className="hm-hero-shade"/>
+   <div className="hm-hero-content" key={currentIndex}>
+     <span className="hm-hero-tag">{s.tag}</span><h1>{s.title}</h1><p>{s.text}</p>
+     <div className="hm-hero-actions"><Link href={s.href} className="hm-btn-gold"><Search size={18}/>{s.primary}</Link><Link href="/services" className="hm-btn-outline">{s.secondary}</Link></div>
+   </div>
+   <div className="hm-dots">{safeSlides.map((slide,i)=><button key={`${slide.tag}-${i}`} aria-label={`Diapositive ${i+1}`} onClick={()=>setActive(i)} className={i===currentIndex?'selected':''}/>)}</div>
  </section>
 }
-function FeatureStrip(){return <div className="feature-strip">{[{icon:Handshake,title:'Professionnalisme',sub:'& Confiance'},{icon:ShieldCheck,title:'Sécurité',sub:'& Transparence'},{icon:Headset,title:'Accompagnement',sub:'Personnalisé'},{icon:Globe,title:'Service en',sub:'Français & Anglais'}].map(({icon:Icon,title,sub})=><div className="feature" key={title}><Icon size={31}/><b>{title}</b><span>{sub}</span></div>)}</div>}
-function Listings(){return <section className="listings"><div className="section-heading"><h2>Nos Dernières Annonces</h2><a href="#annonces">Voir toutes les annonces <ArrowRight size={12}/></a></div><div className="listing-grid">
-  <article className="listing"><b className="listing-type">Immobilier</b><div className="listing-image"><Image src="/images/property.jpg" alt="Villa moderne" fill className="object-cover"/><span>À louer</span></div><h3>Villa moderne à Cocody</h3><strong>1 500 000 FCFA / mois</strong><a href="#">Détails →</a></article>
-  <article className="listing"><b className="listing-type">Automobile</b><div className="listing-image"><Image src="/images/car.jpg" alt="Véhicule SUV" fill className="object-cover"/><span>À vendre</span></div><h3>Toyota Fortuner 2022</h3><strong>22 000 000 FCFA</strong><a href="#">Détails →</a></article>
-  <article className="listing"><b className="listing-type">Offres d’emploi</b><div className="listing-image"><Image src="/images/office-team.jpg" alt="Équipe professionnelle" fill className="object-cover"/><span>En cours</span></div><h3>Commercial(e) confirmé(e)</h3><strong>22 000 000 FCFA</strong><a href="#">Détails →</a></article>
-  <div className="join-card"><Users size={43} fill="#f6bb28"/><h3>Rejoignez<br/>notre équipe !</h3><p>Découvrez nos offres d’emploi et postulez en ligne.</p><a href="#emploi">Postuler maintenant</a></div>
- </div></section>}
-function Stats(){return <div className="stats">{stats.map(({icon:Icon,number,label})=><div key={label}><Icon size={24} fill="white"/><strong>{number}</strong><span>{label}</span></div>)}</div>}
-const miniPageImages = [
-  '/images/family-hero.jpg', '/images/office-team.jpg', '/images/property.jpg',
-  '/images/property.jpg', '/images/car.jpg', '/images/car.jpg',
-  '/images/office-team.jpg', '/images/office-team.jpg', '/images/family-hero.jpg',
-  '/images/building.jpg', '/images/building.jpg', '/images/office-team.jpg',
-]
-function MiniPage({name,index}:{name:string,index:number}) {
- return <div className="mini-page">
-  <div className="mini-top"><span>BKS ENTREPRISE</span><i/></div>
-  <div className="mini-visual">
-   <Image src={miniPageImages[index]} alt={`Aperçu illustré de la page ${name}`} fill sizes="120px" className="object-cover"/>
-   <span className="mini-photo-shade"/>
-  </div>
-  <div className="mini-lines"><i/><i/><i/></div>
-  <b>{name}</b>
- </div>
-}
-function RightRail(){return <aside className="right-rail hidden lg:block"><div className="rail-heading">Toutes les pages et sous-pages</div><div className="pages-grid">{pageNames.map((p,i)=><MiniPage key={p} name={p} index={i}/>)}</div><div className="rail-heading private-title">Espaces Privés</div><div className="private-grid"><div className="private-card"><div className="avatar">GC</div><b>Espace Client</b><small>Profil · Annonces · Messages</small></div><div className="private-card"><div className="avatar avatar-two">DC</div><b>Espace Candidat</b><small>Profil · CV · Candidatures</small></div></div><div className="admin-heading">Administration (Back-Office)</div><div className="dashboard"><div className="dash-menu"><i/><i/><i/><i/><i/></div><div className="dash-content"><b>Tableau de Bord</b><div className="dash-cards"><i/><i/><i/></div><div className="dash-chart"><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/></div></div></div></aside>}
-function Footer(){return <><footer className="footer"><div className="footer-logo"><Link href="/" aria-label="Retour à l'accueil"><Image src="/images/logo.jpg" alt="BKS Entreprise" fill className="object-contain" sizes="160px"/></Link></div><div><h4>Liens utiles</h4><Link href="/a-propos">À propos</Link><a href="#services">Nos services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><div><h4>Suivez-nous</h4><div className="socials"><Facebook/><Linkedin/><Youtube/><MessageCircle/></div></div><div className="newsletter"><h4>Newsletter</h4><p>Recevez nos actualités</p><form><input placeholder="Votre email" type="email"/><button>S’abonner</button></form></div></footer><div className="copyright">© 2026 BKS ENTREPRISE. Tous droits réservés. | Conçu pour vous, avec excellence. <Link href="/a-propos">À propos</Link> <a href="#top">↑</a></div></>}
-function BottomFeatures(){return <div className="bottom-features">{[{icon:Globe,title:'Site Bilingue',sub:'FR / EN'},{icon:Smartphone,title:'Responsive',sub:'Tous écrans'},{icon:LockKeyhole,title:'Sécurité',sub:'Avancée'},{icon:TrendingUp,title:'SEO Optimisé',sub:''},{icon:Cloud,title:'Gestion Centralisée',sub:'Multi-activités'},{icon:Headset,title:'Support',sub:'Professionnel'}].map(({icon:Icon,title,sub})=><div key={title}><Icon size={35}/><b>{title}</b><span>{sub}</span></div>)}<div className="bottom-slogan"><b>BKS ENTREPRISE</b><span>Votre réussite, notre priorité !</span></div></div>}
-export default function HomePage(){return <main id="top" className="page-wrap"><SiteHeader/><div className="layout"><Sidebar/><div className="main-column"><Hero/><FeatureStrip/><Listings/><Stats/><Footer/></div><RightRail/></div><BottomFeatures/></main>}
+function Trust(){const items=[{Icon:ShieldCheck,title:'Plateforme sécurisée',desc:'Vos données sont protégées'},{Icon:Zap,title:'Annonces vérifiées',desc:'Des offres fiables et actualisées'},{Icon:Users,title:'Large audience',desc:'Entreprises, particuliers et pros'},{Icon:Headphones,title:'Assistance réactive',desc:'Un support à votre écoute'}];return <div className="hm-trust">{items.map(({Icon,title,desc})=><div key={title}><Icon/><section><b>{title}</b><span>{desc}</span></section></div>)}</div>}
+function HomeFooter(){return <footer className="hm-footer"><div className="hm-footer-main"><div className="hm-footer-brand"><Link href="/" className="hm-footer-logo"><strong>BKS</strong><small>ENTREPRISE</small></Link><p>BKS ENTREPRISE est une plateforme multiservices qui facilite la mise en relation entre particuliers, professionnels et entreprises en Côte d’Ivoire.</p><div className="hm-social"><a aria-label="Facebook" href="#"><Facebook/></a><a aria-label="LinkedIn" href="#"><Linkedin/></a><a aria-label="Instagram" href="#"><Instagram/></a><a aria-label="YouTube" href="#"><Youtube/></a></div></div><div><h4>Liens rapides</h4><Link href="/">Accueil</Link><Link href="/a-propos">À propos</Link><Link href="/services">Nos services</Link><Link href="/contact">Contact</Link></div><div><h4>Catégories populaires</h4><Link href="/immobilier">Immobilier</Link><Link href="/automobile">Automobile</Link><Link href="/offres-emploi">Emploi</Link><Link href="/placement-personnel">Placement personnel</Link><Link href="/bureautique">Bureautique</Link></div><div><h4>Assistance</h4><Link href="/contact">Centre d’aide</Link><Link href="/contact">Conditions d’utilisation</Link><Link href="/contact">Politique de confidentialité</Link><Link href="/contact">FAQ</Link></div><div><h4>Contactez-nous</h4><span><MapPin/> Abidjan, Côte d’Ivoire</span><a href="tel:+2250707557173"><Phone/> +225 07 07 55 71 73</a><a href="mailto:contact@bksentreprise.com"><Mail/> contact@bksentreprise.com</a><span><Globe/> www.bksentreprise.com</span></div></div><div className="hm-footer-bottom"><span>© 2026 BKS ENTREPRISE. Tous droits réservés.</span><span className="hm-payments"><b>Moov Money</b><b>MTN MoMo</b><b>Orange Money</b><b>VISA</b><b>Mastercard</b></span></div></footer>}
+export default function HomePage(){return <main className="hm-home"><SiteHeader/><Hero/><div className="hm-wrap"><Trust/><section className="hm-section hm-categories"><div className="hm-heading"><h2>Toutes les catégories</h2><i/></div><div className="hm-category-grid">{categories.map(({title,desc,href,Icon},i)=><Link href={href} className={i===0?'hm-category featured':'hm-category'} key={title}><Icon/><b>{title}</b><span>{desc}</span></Link>)}</div></section><section className="hm-section hm-listings" id="annonces"><div className="hm-heading hm-heading-row"><div><h2>Annonces à la une</h2><i/></div><Link href="/services">Voir toutes les annonces <ArrowRight size={17}/></Link></div><div className="hm-listing-grid">{listings.map((item)=><article className="hm-listing" key={item.label}><Link href={item.href} className="hm-listing-image"><Image src={item.img} alt={item.title} fill sizes="(max-width:700px) 90vw, 25vw"/><span>{item.label}</span></Link><button className="hm-fav" aria-label="Ajouter aux favoris"><Heart/></button><div className="hm-listing-info"><Link href={item.href} className="hm-listing-title">{item.title}</Link><span className="hm-location"><MapPin size={14}/>{item.location}</span><div><b>{item.price}</b><Link href={item.href} aria-label="Voir les détails"><ArrowRight/></Link></div></div></article>)}</div></section><section className="hm-business-banner"><div className="hm-banner-photo"><Image src="/images/about-skyline.jpg" alt="Immeuble BKS Entreprise" fill sizes="35vw"/></div><div><h2>Vous êtes une entreprise ?</h2><p>Publiez vos offres, recrutez vos talents et boostez votre visibilité sur BKS ENTREPRISE.</p></div><Link href="/contact"><Plus/> Publier une annonce</Link></section><section className="hm-benefits"><div><Users/><b>+10 000</b><span>Utilisateurs actifs</span></div><div><Zap/><b>+5 000</b><span>Annonces publiées</span></div><div><HandshakeIcon/><b>+300</b><span>Entreprises partenaires</span></div><div><ShieldCheck/><b>98 %</b><span>Satisfaction client</span></div></section></div><SiteFooter/></main>}
+function HandshakeIcon(){return <Users/>}

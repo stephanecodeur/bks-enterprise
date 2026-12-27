@@ -1,56 +1,42 @@
  'use client'
 import Image from 'next/image'
+import Link from 'next/link'
 import {useState} from 'react'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
-import {Printer,Search,Star,Clock,ThumbsUp,Headset,Send,UserRound,Phone,Mail,FileText,CheckCircle2,ArrowRight,Timer,ShieldCheck,Handshake} from 'lucide-react'
+import {Printer,Copy,ScanText,Laptop,FilePenLine,Folder,FileText,Send,MessageCircle,Phone,ShieldCheck,Timer,Award,Coins,Headphones,Truck,Zap,Lock,CalendarDays,CheckCircle2,ClipboardList} from 'lucide-react'
 
-const prestations=[
- {title:'Traitement de texte',desc:'Saisie et mise en page professionnelle de vos documents.',image:'/images/bureau-traitement-texte.webp'},
- {title:'Photocopie couleur et noir & blanc',desc:'Reproduction rapide et soignée de vos documents.',image:'/images/bureau-photocopie.webp'},
- {title:'Reliure & impression',desc:'Reliure, brochage et impression de vos dossiers.',image:'/images/bureau-reliure.webp'},
- {title:'Numérisation',desc:'Conversion de vos documents au format numérique.',image:'/images/bureau-numerisation.webp'},
- {title:'Mise en page graphique',desc:'Rapports, présentations, brochures et supports visuels.',image:'/images/bureau-mise-en-page.webp'},
- {title:'Photos d’identité',desc:'Photos au format adapté à vos dossiers administratifs.',image:'/images/bureau-photos-identite.webp'},
- {title:'Création de documents',desc:'CV, rapports, mémoires, lettres et présentations.',image:'/images/bureau-creation-documents.webp'},
- {title:'Fournitures de bureau',desc:'Papeterie et consommables pour votre espace de travail.',image:'/images/bureau-fournitures.webp'},
- {title:'Plastification',desc:'Protection et finition de vos documents et supports.',image:'/images/bureau-plastification.webp'},
- {title:'Services divers',desc:'Courrier, scan, envoi d’e-mail et assistance bureautique.',image:'/images/bureau-services-divers.webp'},
+const services=[
+ {title:'Impression',desc:'Documents, affiches, brochures, flyers...',icon:Printer},
+ {title:'Photocopie',desc:'Noir & blanc, couleur, petits et grands volumes',icon:Copy},
+ {title:'Numérisation',desc:'Scan de documents, archivage numérique',icon:ScanText},
+ {title:'Secrétariat',desc:'Saisie, mise en forme, relecture, création de CV',icon:Laptop},
+ {title:'Traitement de documents',desc:'Rapports, mémoires, présentations, business plan',icon:FilePenLine},
+ {title:'Pack administratif',desc:'Démarches, courriers, formulaires, dossiers...',icon:Folder},
+]
+const prices=[
+ ['Impression N&B (A4)','à partir de 50 FCFA / page'],
+ ['Impression Couleur (A4)','à partir de 150 FCFA / page'],
+ ['Photocopie N&B (A4)','à partir de 50 FCFA / page'],
+ ['Photocopie Couleur (A4)','à partir de 150 FCFA / page'],
+ ['Numérisation (Scan)','à partir de 100 FCFA / page'],
+ ['Saisie de document','à partir de 1 000 FCFA / page'],
+ ['Conception de CV','à partir de 5 000 FCFA'],
+ ['Mise en page (rapport, mémoire)','à partir de 10 000 FCFA'],
 ]
 export default function BureautiquePage(){
- const [service,setService]=useState(''),[name,setName]=useState(''),[phone,setPhone]=useState(''),[email,setEmail]=useState(''),[message,setMessage]=useState(''),[sent,setSent]=useState(false),[filter,setFilter]=useState('Toutes les prestations')
- const shown=filter==='Toutes les prestations'?prestations:prestations.filter(p=>p.title===filter)
- function submit(e:React.FormEvent){e.preventDefault();setSent(true)}
- return <main className="bureautique-page"><SiteHeader/>
-  <section className="bureau-hero">
-   <div className="bureau-hero-photo"><Image src="/images/bureautique-hero.png" alt="Professionnelle dans un espace de services bureautiques" fill priority sizes="100vw"/></div>
-   <div className="bureau-hero-copy"><span>Services Bureautiques</span><h1>Vos travaux de bureau<br/>en toute simplicité !</h1><p>Rapidité · Qualité · Professionnalisme</p></div>
-   <div className="bureau-hero-slogan">Un service complet<br/>pour tous vos besoins<br/><b>bureautiques !</b></div>
+ const [selected,setSelected]=useState('Impression')
+ return <main className="bureau-ref-page"><SiteHeader/>
+  <section className="br-hero"><Image src="/images/bureautique-hero.png" alt="Services bureautiques BKS ENTREPRISE" fill priority sizes="100vw"/><div className="br-hero-shade"/><div className="br-hero-copy"><span>B K S&nbsp; E N T R E P R I S E</span><h1>Espace <em>Bureautique</em></h1><p>Tous vos services administratifs, d’impression et de<br className="desktop-only"/> traitement de documents, rapides, professionnels et fiables.</p><div className="br-promises"><b><Zap/> Service rapide</b><b><ShieldCheck/> Qualité professionnelle</b><b><Lock/> Confidentialité garantie</b><b><Truck/> Retrait ou Livraison</b></div></div></section>
+  <div className="br-breadcrumb"><Link href="/">⌂ &nbsp; Accueil</Link><span>›</span><b>Bureautique</b></div>
+  <section className="br-services"><h2>Nos services bureautiques</h2><i className="br-underline"/><div className="br-service-grid">{services.map((s,i)=>{const Icon=s.icon;return <button key={s.title} onClick={()=>setSelected(s.title)} className={selected===s.title?'chosen':''}><Icon/><b>{s.title}</b><span>{s.desc}</span></button>})}</div></section>
+  <section className="br-main">
+   <div className="br-printer-photo"><Image src="/images/bureau-photocopie.webp" alt="Imprimante et photocopieuse professionnelle" fill sizes="(max-width:700px) 90vw, 28vw"/></div>
+   <div className="br-price-panel" id="tarifs"><h2>Tarifs indicatifs</h2><i className="br-underline"/><div className="br-price-list">{prices.map(([name,price],i)=><div key={name}><FileText/><b>{name}</b><strong>{price}</strong></div>)}</div></div>
+   <aside className="br-request"><div className="br-request-heading"><FileText/><h2>Demander un service</h2></div><p>Envoyez votre demande et recevez un devis rapidement.</p><Link href="/contact?objet=demande-bureautique" className="br-primary"><Send/> Faire une demande en ligne</Link><a href="https://wa.me/2250707557173" className="br-secondary whatsapp"><MessageCircle/> Commander sur WhatsApp</a><a href="tel:+2250707557173" className="br-secondary"><Phone/> Nous appeler : +225 07 07 55 71 73</a></aside>
   </section>
-  <section className="bureau-shortcuts">
-   <label className="bureau-filter"><Search/><select value={filter} onChange={e=>setFilter(e.target.value)}><option>Toutes les prestations</option>{prestations.map(p=><option key={p.title}>{p.title}</option>)}</select></label>
-   <a href="#tarifs"><Star/> Nos tarifs</a><a href="#delais"><Clock/> Délais de traitement</a><a href="#qualite"><ThumbsUp/> Qualité garantie</a><a href="#contact"><Headset/> Assistance 7j/7</a>
-  </section>
-  <div className="bureau-layout">
-   <section className="bureau-services">
-    <div className="bureau-section-heading"><h2><Printer/> Nos prestations</h2><a href="#contact">Demander un service <ArrowRight/></a></div>
-    <div className="bureau-grid">{shown.map((p,i)=><article className="bureau-card" key={p.title}>
-      <div className="bureau-card-photo"><Image src={p.image} alt={p.title} fill sizes="(max-width:700px) 90vw, (max-width:1100px) 30vw, 18vw"/></div>
-      <h3>{p.title}</h3><p>{p.desc}</p><button onClick={()=>{setService(p.title);document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}>En savoir plus <ArrowRight/></button>
-     </article>)}</div>
-   </section>
-   <aside className="bureau-aside" id="contact"><div className="bureau-form-panel"><h2><Send/> Demande de service</h2><p>Décrivez votre besoin, nous vous répondons rapidement.</p>
-    {sent?<div className="bureau-success"><CheckCircle2/><h3>Demande préparée</h3><p>Le formulaire est opérationnel côté interface. Son envoi réel nécessitera le raccordement à l’adresse e-mail ou au serveur de BKS ENTREPRISE.</p><button onClick={()=>setSent(false)}>Nouvelle demande</button></div>:<form onSubmit={submit}>
-     <label><UserRound/><input value={name} onChange={e=>setName(e.target.value)} required placeholder="Nom et prénom *"/></label>
-     <label><Phone/><input value={phone} onChange={e=>setPhone(e.target.value)} required placeholder="Téléphone *"/></label>
-     <label><Mail/><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="E-mail *"/></label>
-     <label><FileText/><select required value={service} onChange={e=>setService(e.target.value)}><option value="">Choisir une prestation</option>{prestations.map(p=><option key={p.title}>{p.title}</option>)}</select></label>
-     <textarea rows={4} value={message} onChange={e=>setMessage(e.target.value)} placeholder="Votre message..."/>
-     <button type="submit"><Send/> Envoyer ma demande</button>
-    </form>}
-   </div><div className="bureau-aside-promo"><b>Un service rapide<br/>et de qualité !</b><span>Votre satisfaction, notre priorité.</span></div></aside>
-  </div>
-  <section className="bureau-benefits" id="qualite"><div id="delais"><Timer/><b>Travail rapide</b></div><div><ShieldCheck/><b>Qualité garantie</b></div><div id="tarifs"><Handshake/><b>Tarifs compétitifs</b></div><div><Headset/><b>Assistance 7j/7</b></div><strong>BKS ENTREPRISE<small>Votre partenaire de confiance !</small></strong></section>
+  <section className="br-benefits"><div className="br-benefit-intro"><h2>Pourquoi choisir<br/>notre service ?</h2><i className="br-underline"/></div><div><Timer/><b>Rapidité</b><span>Délais courts<br/>respectés</span></div><div><Award/><b>Qualité</b><span>Un rendu professionnel<br/>et soigné</span></div><div><ShieldCheck/><b>Confidentialité</b><span>Sécurité de vos<br/>documents</span></div><div><Coins/><b>Tarifs compétitifs</b><span>Des prix adaptés<br/>à tous les besoins</span></div><div><Headphones/><b>Accompagnement</b><span>Une équipe à votre écoute<br/>et disponible</span></div></section>
+  <section className="br-cta"><div className="br-cta-image"><Image src="/images/bureau-fournitures.webp" alt="Fournitures et dossiers BKS" fill/></div><div><h2>Un besoin en <em>impression</em> ou en <em>traitement de documents</em> ?</h2><p>Confiez-nous vos travaux bureautiques et gagnez du temps !</p></div><Link href="/contact?objet=devis-bureautique"><CalendarDays/> Demander un devis</Link></section>
   <SiteFooter/>
  </main>
 }
